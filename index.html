@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Odds &amp; Ends — Rock, Paper, Scissors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Odds and Ends home">
+          <span class="wordmark-icon" aria-hidden="true">✳</span>
+          <span>odds<span class="wordmark-amp">&amp;</span>ends</span>
+        </a>
+        <span class="round-label" id="round-label">ROUND 01</span>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A tiny game of chance</p>
+        <h1 id="game-title">Rock, paper,<br><span>whatever.</span></h1>
+        <p class="intro-copy">A little luck, a little strategy. You know the drill.</p>
+      </section>
+
+      <section class="scoreboard" aria-label="Current score">
+        <div class="score-side">
+          <span class="score-name">YOU</span>
+          <strong id="player-score">0</strong>
+        </div>
+        <span class="score-divider" aria-hidden="true">:</span>
+        <div class="score-side score-side-computer">
+          <span class="score-name">COMPUTER</span>
+          <strong id="computer-score">0</strong>
+        </div>
+        <button class="reset-button" id="reset-button" type="button" aria-label="Reset score and start a new game">Reset <span aria-hidden="true">↺</span></button>
+      </section>
+
+      <section class="arena" aria-label="Round matchup">
+        <div class="player-panel">
+          <span class="panel-label">YOUR PICK</span>
+          <div class="hand-display" id="player-hand" aria-hidden="true">✊</div>
+          <span class="hand-caption" id="player-caption">Pick your move</span>
+        </div>
+        <div class="versus" aria-hidden="true"><span>VS</span></div>
+        <div class="computer-panel">
+          <span class="panel-label">THEIR PICK</span>
+          <div class="hand-display computer-hand" id="computer-hand" aria-hidden="true">?</div>
+          <span class="hand-caption" id="computer-caption">Waiting on you</span>
+        </div>
+      </section>
+
+      <section class="round-message" aria-live="polite" aria-atomic="true">
+        <p id="result-title">Make your move</p>
+        <span id="result-detail">First instinct. No overthinking.</span>
+      </section>
+
+      <section class="choices" aria-label="Choose rock, paper, or scissors">
+        <button class="choice-button" type="button" data-choice="rock" aria-label="Choose rock">
+          <span class="choice-emoji" aria-hidden="true">✊</span>
+          <span>Rock</span>
+          <kbd>1</kbd>
+        </button>
+        <button class="choice-button" type="button" data-choice="paper" aria-label="Choose paper">
+          <span class="choice-emoji" aria-hidden="true">✋</span>
+          <span>Paper</span>
+          <kbd>2</kbd>
+        </button>
+        <button class="choice-button" type="button" data-choice="scissors" aria-label="Choose scissors">
+          <span class="choice-emoji" aria-hidden="true">✌️</span>
+          <span>Scissors</span>
+          <kbd>3</kbd>
+        </button>
+      </section>
+
+      <footer class="game-footer">
+        <p>Best of luck. <span aria-hidden="true">✳</span></p>
+        <button class="replay-button" id="replay-button" type="button" hidden>Play that again <span aria-hidden="true">↗</span></button>
+      </footer>
+    </main>
+  </body>
+</html>

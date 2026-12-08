@@ -58,3 +58,7 @@
 ## 📫 Let's Connect
 
 I'm always happy to talk about [your interests]. Reach out on [LinkedIn](https://www.linkedin.com/in/your-linkedin-handle) or by [email](mailto:you@example.com).
+
+## Run the game
+
+Start the Python server with `py server.py`, then open <http://127.0.0.1:8000>. Run the game tests with `py -m unittest -v`.
