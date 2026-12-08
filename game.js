@@ -4,7 +4,6 @@ const choices = {
   scissors: { label: "Scissors", hand: "✌️" },
 };
 
-const choiceOrder = Object.keys(choices);
 const choiceButtons = [...document.querySelectorAll(".choice-button")];
 const playerHand = document.querySelector("#player-hand");
 const computerHand = document.querySelector("#computer-hand");
@@ -22,11 +21,7 @@ const resetButton = document.querySelector("#reset-button");
 let scores = { player: 0, computer: 0 };
 let rounds = 0;
 let lastPlayerChoice = null;
-let roundTimer = null;
-
-function chooseComputerMove() {
-  return choiceOrder[Math.floor(Math.random() * choiceOrder.length)];
-}
+let activeRound = 0;
 
 function setChoicesDisabled(disabled) {
   choiceButtons.forEach((button) => {
@@ -38,12 +33,8 @@ function clearResultStyle() {
   resultMessage.classList.remove("is-win", "is-loss");
 }
 
-function playRound(playerChoice) {
-  if (roundTimer !== null) {
-    window.clearTimeout(roundTimer);
-  }
-
-  const computerChoice = chooseComputerMove();
+async function playRound(playerChoice) {
+  const roundId = ++activeRound;
   lastPlayerChoice = playerChoice;
   setChoicesDisabled(true);
   replayButton.hidden = true;
@@ -59,50 +50,73 @@ function playRound(playerChoice) {
   resultTitle.textContent = "Here we go…";
   resultDetail.textContent = "The computer is making its move.";
 
-  roundTimer = window.setTimeout(() => {
-    roundTimer = null;
+  try {
+    const [response] = await Promise.all([
+      fetch("/api/play", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ choice: playerChoice }),
+      }),
+      new Promise((resolve) => window.setTimeout(resolve, 650)),
+    ]);
+    const result = await response.json();
+
+    if (!response.ok) {
+      const message = result && typeof result.error === "string"
+        ? result.error
+        : "The game server rejected this round.";
+      throw new Error(message);
+    }
+    if (!choices[result.computerChoice] || !["win", "loss", "draw"].includes(result.outcome)) {
+      throw new Error("The game server returned an invalid result.");
+    }
+    if (roundId !== activeRound) return;
+
     rounds += 1;
     roundLabel.textContent = `ROUND ${String(rounds).padStart(2, "0")}`;
 
     computerHand.classList.remove("thinking");
-    computerHand.textContent = choices[computerChoice].hand;
+    computerHand.textContent = choices[result.computerChoice].hand;
     computerHand.classList.remove("reveal");
     playerHand.classList.add("reveal");
     computerHand.classList.add("reveal");
-    computerCaption.textContent = choices[computerChoice].label;
+    computerCaption.textContent = choices[result.computerChoice].label;
 
-    const playerIndex = choiceOrder.indexOf(playerChoice);
-    const computerIndex = choiceOrder.indexOf(computerChoice);
-    const difference = (playerIndex - computerIndex + choiceOrder.length) % choiceOrder.length;
-
-    if (difference === 0) {
+    if (result.outcome === "draw") {
       resultTitle.textContent = "A perfect tie.";
       resultDetail.textContent = `You both picked ${choices[playerChoice].label.toLowerCase()}.`;
-    } else if (difference === 1) {
+    } else if (result.outcome === "win") {
       scores.player += 1;
       resultMessage.classList.add("is-win");
       resultTitle.textContent = "Nice one. You win!";
-      resultDetail.textContent = `${choices[playerChoice].label} beats ${choices[computerChoice].label.toLowerCase()}.`;
+      resultDetail.textContent = `${choices[playerChoice].label} beats ${choices[result.computerChoice].label.toLowerCase()}.`;
     } else {
       scores.computer += 1;
       resultMessage.classList.add("is-loss");
       resultTitle.textContent = "Oof. Computer wins.";
-      resultDetail.textContent = `${choices[computerChoice].label} beats ${choices[playerChoice].label.toLowerCase()}.`;
+      resultDetail.textContent = `${choices[result.computerChoice].label} beats ${choices[playerChoice].label.toLowerCase()}.`;
     }
 
     playerScore.textContent = String(scores.player);
     computerScore.textContent = String(scores.computer);
     setChoicesDisabled(false);
     replayButton.hidden = false;
-  }, 650);
+  } catch (error) {
+    if (roundId !== activeRound) return;
+
+    console.error("Could not play the round:", error);
+    computerHand.classList.remove("thinking", "reveal");
+    computerHand.textContent = "?";
+    computerCaption.textContent = "Waiting on you";
+    resultTitle.textContent = "Couldn't play that round.";
+    resultDetail.textContent = "Check that the Python server is running, then try again.";
+    setChoicesDisabled(false);
+    replayButton.hidden = true;
+  }
 }
 
 function resetGame() {
-  if (roundTimer !== null) {
-    window.clearTimeout(roundTimer);
-    roundTimer = null;
-  }
-
+  activeRound += 1;
   scores = { player: 0, computer: 0 };
   rounds = 0;
   lastPlayerChoice = null;
