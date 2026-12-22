@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara Reda | Aspiring AI & Machine Learning Engineer</title>
+  <meta name="description" content="Portfolio of Sara Reda — Aspiring AI & Machine Learning Engineer and Python Developer studying AI Engineering at AOU." />
+
+  <!-- Open Graph Metadata for LinkedIn Featured Preview -->
+  <meta property="og:title" content="Sara Reda | Aspiring AI & Machine Learning Engineer" />
+  <meta property="og:description" content="Algorithmic solutions, Python development, and AI engineering projects." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Abril Fatface, Alex Brush, Aladin & Inter for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aladin&family=Alex+Brush&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF3EE',
+            creamDark: '#F3E6DE',
+            blush: '#F2D7D5',
+            blushLight: '#F8EAE8',
+            taupe: '#C9A9A6',
+            taupeDark: '#9E7B78',
+            charcoal: '#2B292A',
+            charcoalSoft: '#4A4648',
+          },
+          fontFamily: {
+            display: ['"Abril Fatface"', 'serif'],
+            script: ['"Alex Brush"', 'cursive'],
+            accent: ['"Aladin"', 'cursive'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Subtle Studio Styling & Print Rules */
+    body {
+      background-color: #FAF3EE;
+      color: #2B292A;
+      background-image: radial-gradient(#C9A9A6 0.6px, transparent 0.6px);
+      background-size: 28px 28px;
+      background-position: 0 0;
+    }
+
+    /* Soft paper overlay to keep background ultra-clean */
+    .studio-canvas {
+      background: linear-gradient(180deg, rgba(250, 243, 238, 0.94) 0%, rgba(250, 243, 238, 0.98) 100%);
+    }
+
+    /* Signature double-dashed editorial frames inspired by layout */
+    .editorial-frame {
+      position: relative;
+      border: 1.5px solid #C9A9A6;
+      border-radius: 1rem;
+    }
+    .editorial-frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed #C9A9A6;
+      border-radius: 0.75rem;
+      pointer-events: none;
+    }
+
+    .dashed-btn {
+      border: 1.5px dashed #C9A9A6;
+      transition: all 0.22s ease;
+    }
+    .dashed-btn:hover {
+      border-style: solid;
+      background-color: #F2D7D5;
+      transform: translateY(-1px);
+    }
+
+    /* Subtle floating animation for banner nodes */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .node-glow {
+      animation: pulseSoft 4s ease-in-out infinite;
+    }
+
+    /* Print styling for CV modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable, #cv-printable * {
+        visibility: visible;
+      }
+      #cv-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush selection:text-charcoal">
+  <div class="studio-canvas min-h-screen flex flex-col">
+
+    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-charcoal text-cream border-b border-taupe/40 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        
+        <!-- Left: Circular Monogram Emblem + Name -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cream to-blush border-2 border-taupe flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:scale-105 relative overflow-hidden">
+            <!-- Subtle neural ring inside emblem -->
+            <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="19" stroke="#2B292A" stroke-width="0.7" stroke-dasharray="2 2"/>
+              <circle cx="10" cy="16" r="1.5" fill="#2B292A"/>
+              <circle cx="38" cy="32" r="1.5" fill="#2B292A"/>
+            </svg>
+            <span class="font-script text-2xl sm:text-3xl text-charcoal leading-none pt-1 select-none">SR</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-lg sm:text-xl tracking-wide text-cream leading-tight">Sara Reda</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-blush/80 hidden sm:inline">AI &amp; Python Portfolio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide">
+          <a href="#work" class="text-cream/90 hover:text-blush transition-colors">Work</a>
+          <a href="#skills" class="text-cream/90 hover:text-blush transition-colors">Skills</a>
+          <a href="#certifications" class="text-cream/90 hover:text-blush transition-colors">Certifications</a>
+          <a href="#about" class="text-cream/90 hover:text-blush transition-colors">About</a>
+          <button onclick="openCVModal()" class="text-cream/90 hover:text-blush transition-colors inline-flex items-center gap-1 cursor-pointer">
+            <span>CV</span>
+            <span class="text-xs">↗</span>
+          </button>
+          <a href="#contact" class="px-5 py-2 rounded-lg border border-dashed border-blush text-cream hover:bg-blush hover:text-charcoal transition-all font-medium">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg border border-dashed border-taupe text-cream hover:bg-charcoalSoft focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-taupe/30 px-6 py-4 space-y-3">
+        <a href="#work" class="block py-2 text-cream/90 hover:text-blush mobile-nav-link">Work</a>
+        <a href="#skills" class="block py-2 text-cream/90 hover:text-blush mobile-nav-link">Skills</a>
+        <a href="#certifications" class="block py-2 text-cream/90 hover:text-blush mobile-nav-link">Certifications</a>
+        <a href="#about" class="block py-2 text-cream/90 hover:text-blush mobile-nav-link">About</a>
+        <button onclick="openCVModal()" class="block w-full text-left py-2 text-blush font-medium">CV ↗</button>
+        <a href="#contact" class="block text-center py-2.5 rounded-lg border border-dashed border-blush text-cream hover:bg-blush hover:text-charcoal mobile-nav-link">Contact</a>
+      </div>
+    </header>
+
+    <!-- ==================== 2. WIDE PANORAMIC HERO BANNER ==================== -->
+    <section aria-label="Pastel Neural Studio Banner" class="w-full border-b border-taupe/60 bg-gradient-to-r from-cream via-blushLight to-cream overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <!-- Custom Panoramic Vector Illustration: Pastel Neural Studio Theme -->
+        <svg viewBox="0 0 1440 270" class="w-full h-36 sm:h-48 md:h-60 lg:h-64 object-cover block" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bannerBg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FAF3EE" />
+              <stop offset="30%" stop-color="#F7E6E4" />
+              <stop offset="50%" stop-color="#F2D7D5" />
+              <stop offset="70%" stop-color="#F7E6E4" />
+              <stop offset="100%" stop-color="#FAF3EE" />
+            </linearGradient>
+            <radialGradient id="centerGlow" cx="50%" cy="50%" r="35%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+              <stop offset="60%" stop-color="#F2D7D5" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FAF3EE" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+              <stop offset="55%" stop-color="#F2D7D5" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#C9A9A6" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Soft Studio Gradient Base -->
+          <rect width="1440" height="270" fill="url(#bannerBg)" />
+          <circle cx="720" cy="135" r="240" fill="url(#centerGlow)" />
+
+          <!-- Subtle Architectural Grid Lines -->
+          <g stroke="#C9A9A6" stroke-width="0.6" stroke-opacity="0.35">
+            <line x1="0" y1="54" x2="1440" y2="54" stroke-dasharray="4 6" />
+            <line x1="0" y1="216" x2="1440" y2="216" stroke-dasharray="4 6" />
+            <line x1="360" y1="0" x2="360" y2="270" stroke-dasharray="3 6" />
+            <line x1="1080" y1="0" x2="1080" y2="270" stroke-dasharray="3 6" />
+            <circle cx="720" cy="135" r="105" fill="none" stroke-dasharray="3 4" />
+            <circle cx="720" cy="135" r="155" fill="none" stroke-dasharray="2 6" />
+          </g>
+
+          <!-- LEFT PANEL: Algorithmic Scatter Plot & Python Logic Card -->
+          <g transform="translate(95, 38)">
+            <rect x="0" y="0" width="225" height="190" rx="14" fill="#FAF3EE" fill-opacity="0.88" stroke="#C9A9A6" stroke-width="1.2" />
+            <rect x="6" y="6" width="213" height="178" rx="10" fill="none" stroke="#C9A9A6" stroke-width="0.8" stroke-dasharray="3 3" />
+            <!-- Window Dots -->
+            <circle cx="22" cy="20" r="3" fill="#C9A9A6" />
+            <circle cx="32" cy="20" r="3" fill="#F2D7D5" stroke="#C9A9A6" stroke-width="0.8" />
+            <circle cx="42" cy="20" r="3" fill="#2B292A" fill-opacity="0.6" />
+            <text x="155" y="23" font-family="Inter, sans-serif" font-size="9" fill="#9E7B78" font-weight="600">model.fit(X, y)</text>
+            <!-- Axes -->
+            <line x1="30" y1="158" x2="195" y2="158" stroke="#2B292A" stroke-width="1.1" stroke-opacity="0.65" />
+            <line x1="30" y1="158" x2="30" y2="45" stroke="#2B292A" stroke-width="1.1" stroke-opacity="0.65" />
+            <!-- Regression Trend Line -->
+            <line x1="36" y1="146" x2="188" y2="56" stroke="#9E7B78" stroke-width="1.5" stroke-dasharray="4 3" />
+            <!-- Data Points -->
+            <circle cx="48" cy="138" r="3.5" fill="#2B292A" />
+            <circle cx="65" cy="132" r="3.5" fill="#C9A9A6" />
+            <circle cx="82" cy="115" r="4" fill="#2B292A" />
+            <circle cx="102" cy="112" r="3.5" fill="#C9A9A6" />
+            <circle cx="118" cy="94" r="4" fill="#2B292A" />
+            <circle cx="136" cy="90" r="3.5" fill="#C9A9A6" />
+            <circle cx="155" cy="74" r="4" fill="#2B292A" />
+            <circle cx="176" cy="64" r="4" fill="#2B292A" />
+          </g>
+
+          <!-- LEFT-CENTER: Multi-Layer Neural Network Nodes Flowing into Blossom -->
+          <g stroke="#9E7B78" stroke-width="0.9" stroke-opacity="0.55">
+            <!-- Connections Layer 1 -> Layer 2 -->
+            <line x1="385" y1="70" x2="475" y2="55" />
+            <line x1="385" y1="70" x2="475" y2="108" />
+            <line x1="385" y1="70" x2="475" y2="162" />
+            <line x1="385" y1="135" x2="475" y2="55" />
+            <line x1="385" y1="135" x2="475" y2="108" />
+            <line x1="385" y1="135" x2="475" y2="162" />
+            <line x1="385" y1="135" x2="475" y2="215" />
+            <line x1="385" y1="200" x2="475" y2="108" />
+            <line x1="385" y1="200" x2="475" y2="162" />
+            <line x1="385" y1="200" x2="475" y2="215" />
+            <!-- Flowing Curves into Center Blossom -->
+            <path d="M 475 55 C 540 55, 570 115, 635 130" fill="none" stroke="#C9A9A6" stroke-width="1.2" />
+            <path d="M 475 108 C 535 108, 575 128, 635 135" fill="none" stroke="#2B292A" stroke-opacity="0.4" stroke-width="1.2" />
+            <path d="M 475 162 C 535 162, 575 142, 635 135" fill="none" stroke="#C9A9A6" stroke-width="1.2" />
+            <path d="M 475 215 C 540 215, 570 155, 635 140" fill="none" stroke="#C9A9A6" stroke-width="1.2" />
+          </g>
+          <!-- Neural Nodes Left -->
+          <g class="node-glow">
+            <circle cx="385" cy="70" r="7" fill="#FAF3EE" stroke="#2B292A" stroke-width="1.5" />
+            <circle cx="385" cy="135" r="7" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.5" />
+            <circle cx="385" cy="200" r="7" fill="#FAF3EE" stroke="#2B292A" stroke-width="1.5" />
+
+            <circle cx="475" cy="55" r="6.5" fill="#F2D7D5" stroke="#9E7B78" stroke-width="1.5" />
+            <circle cx="475" cy="108" r="7.5" fill="#FAF3EE" stroke="#2B292A" stroke-width="1.5" />
+            <circle cx="475" cy="162" r="7.5" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.5" />
+            <circle cx="475" cy="215" r="6.5" fill="#FAF3EE" stroke="#9E7B78" stroke-width="1.5" />
+          </g>
+
+          <!-- CENTERPIECE: Luminous Botanical Blossom + Geometric Neural Core -->
+          <g transform="translate(720, 135)">
+            <!-- Outer Botanical Petals (8 symmetrical petals) -->
+            <g stroke="#9E7B78" stroke-width="1.1" fill="url(#petalGrad)">
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(0)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(45)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(90)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(135)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(180)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(225)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(270)" />
+              <path d="M0,0 C-22,-38 -18,-78 0,-92 C18,-78 22,-38 0,0 Z" transform="rotate(315)" />
+            </g>
+            <!-- Circuit Traces Inside Petals -->
+            <g stroke="#2B292A" stroke-width="0.8" stroke-opacity="0.45" fill="none">
+              <polyline points="0,-24 0,-56 -8,-66" />
+              <polyline points="0,-24 0,-56 8,-66" />
+              <polyline points="24,0 56,0 66,-8" />
+              <polyline points="-24,0 -56,0 -66,8" />
+              <polyline points="0,24 0,56 8,66" />
+              <circle cx="-8" cy="-66" r="2" fill="#2B292A" />
+              <circle cx="8" cy="-66" r="2" fill="#2B292A" />
+              <circle cx="66" cy="-8" r="2" fill="#2B292A" />
+              <circle cx="-66" cy="8" r="2" fill="#2B292A" />
+              <circle cx="8" cy="66" r="2" fill="#2B292A" />
+            </g>
+            <!-- Inner Neural Hexagon & Core -->
+            <polygon points="0,-26 22,-13 22,13 0,26 -22,13 -22,-13" fill="#FAF3EE" stroke="#2B292A" stroke-width="1.3" />
+            <circle cx="0" cy="0" r="10" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="3.5" fill="#2B292A" />
+          </g>
+
+          <!-- RIGHT-CENTER: Flowing Pathways to Decision Tree & Optimization Curve -->
+          <g stroke="#9E7B78" stroke-width="1.1" fill="none">
+            <path d="M 805 130 C 865 115, 900 72, 965 72" />
+            <path d="M 805 135 C 875 135, 910 135, 965 135" stroke="#2B292A" stroke-opacity="0.4" />
+            <path d="M 805 140 C 865 155, 900 198, 965 198" />
+          </g>
+          <g class="node-glow">
+            <circle cx="890" cy="102" r="3.5" fill="#2B292A" />
+            <circle cx="925" cy="135" r="4" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.2" />
+            <circle cx="890" cy="168" r="3.5" fill="#2B292A" />
+          </g>
+
+          <!-- RIGHT PANEL 1: Decision Tree Card -->
+          <g transform="translate(965, 34)">
+            <rect x="0" y="0" width="165" height="200" rx="14" fill="#FAF3EE" fill-opacity="0.88" stroke="#C9A9A6" stroke-width="1.2" />
+            <text x="82" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#9E7B78" font-weight="600">DECISION TREE</text>
+            <!-- Tree Edges -->
+            <line x1="82" y1="52" x2="48" y2="98" stroke="#2B292A" stroke-width="1.1" />
+            <line x1="82" y1="52" x2="116" y2="98" stroke="#2B292A" stroke-width="1.1" />
+            <line x1="48" y1="98" x2="30" y2="148" stroke="#9E7B78" stroke-width="1.1" />
+            <line x1="48" y1="98" x2="66" y2="148" stroke="#9E7B78" stroke-width="1.1" />
+            <line x1="116" y1="98" x2="98" y2="148" stroke="#9E7B78" stroke-width="1.1" />
+            <line x1="116" y1="98" x2="134" y2="148" stroke="#9E7B78" stroke-width="1.1" />
+            <!-- Tree Nodes -->
+            <circle cx="82" cy="52" r="9" fill="#2B292A" />
+            <circle cx="48" cy="98" r="8" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.3" />
+            <circle cx="116" cy="98" r="8" fill="#F2D7D5" stroke="#2B292A" stroke-width="1.3" />
+            <circle cx="30" cy="148" r="6.5" fill="#FAF3EE" stroke="#9E7B78" stroke-width="1.4" />
+            <circle cx="66" cy="148" r="6.5" fill="#C9A9A6" stroke="#2B292A" stroke-width="1.1" />
+            <circle cx="98" cy="148" r="6.5" fill="#FAF3EE" stroke="#9E7B78" stroke-width="1.4" />
+            <circle cx="134" cy="148" r="6.5" fill="#2B292A" />
+          </g>
+
+          <!-- RIGHT PANEL 2: Bell Distribution / Loss Convergence Card -->
+          <g transform="translate(1152, 48)">
+            <rect x="0" y="0" width="185" height="172" rx="14" fill="#FAF3EE" fill-opacity="0.88" stroke="#C9A9A6" stroke-width="1.2" />
+            <text x="92" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#9E7B78" font-weight="600">CONVERGENCE · O(n log n)</text>
+            <!-- Gaussian Curve -->
+            <path d="M 20 136 C 55 136, 68 48, 92 48 C 116 48, 129 136, 165 136" fill="#F2D7D5" fill-opacity="0.65" stroke="#2B292A" stroke-width="1.4" />
+            <line x1="92" y1="45" x2="92" y2="138" stroke="#9E7B78" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="18" y1="138" x2="168" y2="138" stroke="#2B292A" stroke-width="1.1" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+      <!-- ==================== 3. MAIN SPLIT HERO SECTION ==================== -->
+      <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Column (7 cols on desktop): Eyebrow, H1, Callout Box, Buttons, Location -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-taupeDark">
+            <svg class="w-4 h-4 text-charcoal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="4" cy="6" r="2" />
+              <circle cx="20" cy="6" r="2" />
+              <circle cx="4" cy="18" r="2" />
+              <circle cx="20" cy="18" r="2" />
+              <line x1="6" y1="7" x2="10" y2="10" />
+              <line x1="18" y1="7" x2="14" y2="10" />
+              <line x1="6" y1="17" x2="10" y2="14" />
+              <line x1="18" y1="17" x2="14" y2="14" />
+            </svg>
+            <span>Aspiring AI &amp; Machine Learning Engineer | Python Developer</span>
+          </div>
+
+          <!-- Display H1 -->
+          <h1 id="hero-heading" class="font-display text-5xl sm:text-6xl lg:text-[64px] text-charcoal tracking-tight leading-[1.05]">
+            Sara Reda
+          </h1>
+
+          <!-- Dashed Double-Bordered Callout Box -->
+          <div class="editorial-frame bg-blush/55 p-5 sm:p-6 shadow-sm">
+            <p class="text-base sm:text-lg text-charcoal leading-relaxed">
+              <span class="italic font-medium">I design algorithmic solutions and intelligent Python applications</span>
+              with a focus on <strong class="font-semibold text-charcoal">clean logic, structured problem-solving, and practical impact.</strong>
+            </p>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#contact" class="px-6 py-3 rounded-xl bg-charcoal text-cream font-medium text-sm shadow-sm hover:bg-charcoalSoft transition-all">
+              Contact me
+            </a>
+            <a href="#work" class="px-6 py-3 rounded-xl bg-cream text-charcoal font-medium text-sm dashed-btn">
+              View selected work
+            </a>
+            <button onclick="openCVModal()" class="px-2 py-2 text-sm font-semibold text-charcoal underline decoration-taupe decoration-2 underline-offset-4 hover:text-taupeDark transition-colors inline-flex items-center gap-1 cursor-pointer">
+              <span>Download CV</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- Location, Availability & Click-to-Copy Email -->
+          <div class="pt-2 space-y-1.5 text-sm border-t border-taupe/40">
+            <p class="font-semibold text-charcoal flex items-center gap-1.5">
+              <span>Cairo, Egypt</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-600" title="Available for opportunities"></span>
+            </p>
+            <p class="text-charcoalSoft">
+              Open to AI, Machine Learning &amp; Python internships and project collaborations · Cairo / Remote
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button onclick="copyEmail()" class="group inline-flex items-center gap-2 text-charcoal font-medium hover:text-taupeDark transition-colors cursor-pointer" title="Click to copy email">
+                <span class="underline decoration-dashed decoration-taupe underline-offset-4">sara.reda@example.com</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-blush/80 text-charcoal border border-taupe/50 group-hover:bg-blush">Copy</span>
+              </button>
+              <span class="text-taupe">•</span>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-charcoalSoft hover:text-charcoal underline decoration-taupe/60 underline-offset-4">GitHub ↗</a>
+              <span class="text-taupe">•</span>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-charcoalSoft hover:text-charcoal underline decoration-taupe/60 underline-offset-4">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols on desktop): Double-Outlined Portrait Card + Academic Badge -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[330px] editorial-frame bg-gradient-to-b from-cream to-blush/70 p-4 shadow-sm">
+            <!-- Circular / Soft-Rounded Studio Portrait Container -->
+            <div class="relative aspect-square w-full rounded-full overflow-hidden border-2 border-taupe bg-gradient-to-br from-cream via-blushLight to-blush flex items-center justify-center shadow-inner">
+              
+              <!-- Default Custom Botanical-Neural Studio Portrait SVG -->
+              <svg id="default-portrait-svg" viewBox="0 0 320 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="studioHalo" cx="50%" cy="42%" r="55%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                    <stop offset="65%" stop-color="#F2D7D5" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#C9A9A6" stop-opacity="0.35" />
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="320" fill="url(#studioHalo)" />
+
+                <!-- Subtle Neural Network Constellation Backdrop -->
+                <g stroke="#9E7B78" stroke-width="0.9" stroke-opacity="0.45">
+                  <line x1="42" y1="95" x2="88" y2="68" />
+                  <line x1="88" y1="68" x2="125" y2="105" />
+                  <line x1="42" y1="95" x2="72" y2="145" />
+                  <line x1="278" y1="92" x2="235" y2="65" />
+                  <line x1="235" y1="65" x2="205" y2="108" />
+                  <line x1="278" y1="92" x2="248" y2="148" />
+                </g>
+                <g fill="#FFFFFF" stroke="#9E7B78" stroke-width="1.2">
+                  <circle cx="42" cy="95" r="3.5" />
+                  <circle cx="88" cy="68" r="4" />
+                  <circle cx="72" cy="145" r="3" />
+                  <circle cx="278" cy="92" r="3.5" />
+                  <circle cx="235" cy="65" r="4" />
+                  <circle cx="248" cy="148" r="3" />
+                </g>
+
+                <!-- Delicate Botanical Leaf Sprigs -->
+                <g fill="#F2D7D5" stroke="#9E7B78" stroke-width="1">
+                  <path d="M55 215 Q42 195 58 182 Q70 198 55 215 Z" />
+                  <path d="M265 215 Q278 195 262 182 Q250 198 265 215 Z" />
+                </g>
+
+                <!-- Stylized Editorial Silhouette / Bust in Blush Jacket & Dark Turtleneck -->
+                <!-- Hair Back -->
+                <path d="M108 135 C104 82, 216 82, 212 135 C215 182, 224 225, 218 255 L102 255 C96 225, 105 182, 108 135 Z" fill="#2B292A" />
+                <!-- Shoulders & Blush Moto Jacket -->
+                <path d="M64 315 C68 258, 105 236, 160 236 C215 236, 252 258, 256 315 Z" fill="#F2D7D5" stroke="#9E7B78" stroke-width="1.5" />
+                <!-- Inner Black Turtleneck -->
+                <path d="M132 236 L188 236 L178 315 L142 315 Z" fill="#2B292A" />
+                <!-- Jacket Lapels -->
+                <polygon points="132,236 106,266 138,292 144,242" fill="#FAF3EE" stroke="#9E7B78" stroke-width="1.2" />
+                <polygon points="188,236 214,266 182,292 176,242" fill="#FAF3EE" stroke="#9E7B78" stroke-width="1.2" />
+                <!-- Neck -->
+                <rect x="146" y="196" width="28" height="44" rx="12" fill="#E9C2B3" />
+                <!-- Face -->
+                <path d="M122 142 C122 104, 198 104, 198 142 C198 182, 180 206, 160 206 C140 206, 122 182, 122 142 Z" fill="#F3D0C1" stroke="#C9A9A6" stroke-width="1" />
+                <!-- Soft Hair Framing -->
+                <path d="M122 142 C122 105, 160 98, 160 112 C160 98, 198 105, 198 142 C194 122, 178 115, 160 118 C142 115, 126 122, 122 142 Z" fill="#2B292A" />
+                <path d="M122 138 C118 168, 114 205, 122 235" fill="none" stroke="#2B292A" stroke-width="7" stroke-linecap="round" />
+                <path d="M198 138 C202 168, 206 205, 198 235" fill="none" stroke="#2B292A" stroke-width="7" stroke-linecap="round" />
+                <!-- Eyebrows, Eyes & Warm Smile -->
+                <path d="M135 142 Q144 138 152 142" fill="none" stroke="#2B292A" stroke-width="2" stroke-linecap="round" />
+                <path d="M168 142 Q176 138 185 142" fill="none" stroke="#2B292A" stroke-width="2" stroke-linecap="round" />
+                <circle cx="144" cy="151" r="3.2" fill="#2B292A" />
+                <circle cx="176" cy="151" r="3.2" fill="#2B292A" />
+                <path d="M148 176 Q160 186 172 176" fill="none" stroke="#9E5A5A" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Delicate Monogram Stamp in Corner -->
+                <text x="160" y="298" text-anchor="middle" font-family="'Alex Brush', cursive" font-size="22" fill="#2B292A" opacity="0.7">Sara Reda</text>
+              </svg>
+
+              <!-- Uploaded User Photo Preview (Hidden until user selects photo) -->
+              <img id="uploaded-portrait-img" src="" alt="Sara Reda Portrait" class="hidden w-full h-full object-cover object-top" />
+            </div>
+
+            <!-- Interactive Live Photo Preview Control (Allows testing her real photo immediately) -->
+            <div class="mt-3 flex justify-center">
+              <label for="photo-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream/90 hover:bg-cream border border-dashed border-taupe text-[11px] font-medium text-charcoalSoft hover:text-charcoal transition-colors">
+                <svg class="w-3.5 h-3.5 text-taupeDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span id="photo-upload-label">Preview Your Photo</span>
+              </label>
+              <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+            </div>
+          </div>
+
+          <!-- Academic Credential Pill Badge Below Portrait -->
+          <div class="mt-4 px-5 py-2 rounded-lg bg-cream border border-dashed border-taupe shadow-xs text-center">
+            <span class="text-xs sm:text-sm font-medium tracking-wider text-charcoal">
+              AI Engineering · AOU
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. SELECTED WORK SECTION (#work) ==================== -->
+      <section id="work" aria-labelledby="work-heading" class="scroll-mt-24 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-taupe/50 pb-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-taupeDark">Portfolio &amp; Implementations</p>
+            <h2 id="work-heading" class="font-display text-3xl sm:text-4xl text-charcoal mt-1">Selected Work</h2>
+          </div>
+          <p class="text-sm text-charcoalSoft max-w-md">
+            Structured Python projects and algorithmic implementations focused on clean architecture, complexity analysis, and practical problem-solving.
+          </p>
+        </div>
+
+        <!-- 2x2 Project Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Project Card 1 -->
+          <article class="editorial-frame bg-cream/90 p-6 sm:p-7 flex flex-col justify-between hover:bg-blushLight/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-taupeDark">01 · Algorithms &amp; Graphs</span>
+                <button onclick="openProjectModal(0)" class="text-xs font-semibold text-charcoal underline decoration-taupe underline-offset-4 hover:text-taupeDark cursor-pointer">
+                  Details ↗
+                </button>
+              </div>
+              <h3 class="font-display text-2xl text-charcoal leading-snug">
+                Algorithmic Complexity &amp; Graph Pathfinding Suite
+              </h3>
+              <p class="text-sm text-charcoalSoft leading-relaxed">
+                A modular Python toolkit implementing and benchmarking classic graph traversal, shortest-path, and sorting algorithms across weighted networks.
+              </p>
+              <ul class="space-y-1.5 text-sm text-charcoal/90 list-disc list-inside marker:text-taupeDark">
+                <li>Implemented BFS, DFS, Dijkstra, and A* search from scratch using priority queues and adjacency lists.</li>
+                <li>Benchmarked empirical runtime and memory growth against theoretical Big-O complexity bounds.</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-dashed border-taupe/60 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blush text-charcoal">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Graph Theory</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Complexity Analysis</span>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article class="editorial-frame bg-cream/90 p-6 sm:p-7 flex flex-col justify-between hover:bg-blushLight/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-taupeDark">02 · AI Search &amp; Planning</span>
+                <button onclick="openProjectModal(1)" class="text-xs font-semibold text-charcoal underline decoration-taupe underline-offset-4 hover:text-taupeDark cursor-pointer">
+                  Details ↗
+                </button>
+              </div>
+              <h3 class="font-display text-2xl text-charcoal leading-snug">
+                Intelligent Student Study &amp; Schedule Optimizer
+              </h3>
+              <p class="text-sm text-charcoalSoft leading-relaxed">
+                Constraint-satisfaction and heuristic scheduling engine built to generate balanced weekly study plans around exam deadlines and course difficulty.
+              </p>
+              <ul class="space-y-1.5 text-sm text-charcoal/90 list-disc list-inside marker:text-taupeDark">
+                <li>Modeled prerequisite chains and time-block constraints using custom tree and heap data structures.</li>
+                <li>Applied weighted priority heuristics to maximize topic coverage before high-credit assessments.</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-dashed border-taupe/60 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blush text-charcoal">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Heuristic Search</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Data Structures</span>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="editorial-frame bg-cream/90 p-6 sm:p-7 flex flex-col justify-between hover:bg-blushLight/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-taupeDark">03 · Machine Learning Prep</span>
+                <button onclick="openProjectModal(2)" class="text-xs font-semibold text-charcoal underline decoration-taupe underline-offset-4 hover:text-taupeDark cursor-pointer">
+                  Details ↗
+                </button>
+              </div>
+              <h3 class="font-display text-2xl text-charcoal leading-snug">
+                Data Preprocessing &amp; Exploratory Analytics Pipeline
+              </h3>
+              <p class="text-sm text-charcoalSoft leading-relaxed">
+                Reproducible data cleaning, feature scaling, and exploratory statistical analysis workflow designed to prepare raw tabular datasets for ML modeling.
+              </p>
+              <ul class="space-y-1.5 text-sm text-charcoal/90 list-disc list-inside marker:text-taupeDark">
+                <li>Automated missing-value imputation, outlier detection, and categorical encoding pipelines.</li>
+                <li>Generated clear correlation heatmaps and distribution summaries to guide feature selection.</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-dashed border-taupe/60 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blush text-charcoal">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Pandas &amp; NumPy</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Data Visualization</span>
+            </div>
+          </article>
+
+          <!-- Project Card 4 -->
+          <article class="editorial-frame bg-cream/90 p-6 sm:p-7 flex flex-col justify-between hover:bg-blushLight/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-taupeDark">04 · Applied Automation</span>
+                <button onclick="openProjectModal(3)" class="text-xs font-semibold text-charcoal underline decoration-taupe underline-offset-4 hover:text-taupeDark cursor-pointer">
+                  Details ↗
+                </button>
+              </div>
+              <h3 class="font-display text-2xl text-charcoal leading-snug">
+                Automated Botanical Craft Catalog &amp; Pricing Tool
+              </h3>
+              <p class="text-sm text-charcoalSoft leading-relaxed">
+                A practical Python inventory, material-costing, and custom order tracking utility built to streamline small-batch floral and creative studio production.
+              </p>
+              <ul class="space-y-1.5 text-sm text-charcoal/90 list-disc list-inside marker:text-taupeDark">
+                <li>Calculates per-item material breakdowns, margin targets, and batch restock thresholds automatically.</li>
+                <li>Exports structured order summaries and clean visual catalog sheets with zero manual spreadsheet errors.</li>
+              </ul>
+            </div>
+            <div class="pt-5 mt-5 border-t border-dashed border-taupe/60 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blush text-charcoal">Python</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Automation</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-creamDark text-charcoal">Workflow Design</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ==================== 5. TECHNICAL SKILLS SECTION (#skills) ==================== -->
+      <section id="skills" aria-labelledby="skills-heading" class="scroll-mt-24 space-y-8">
+        <div class="border-b border-taupe/50 pb-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-taupeDark">Core Competencies</p>
+          <h2 id="skills-heading" class="font-display text-3xl sm:text-4xl text-charcoal mt-1">Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Category 1 -->
+          <div class="p-6 rounded-2xl bg-blush/40 border border-taupe/70 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-charcoal text-cream flex items-center justify-center font-display text-sm">01</span>
+              <h3 class="font-display text-xl text-charcoal">Programming &amp; Core CS</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Python</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Object-Oriented Programming</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Algorithm Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Time &amp; Space Complexity</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Recursion &amp; Dynamic Programming</span>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="p-6 rounded-2xl bg-blush/40 border border-taupe/70 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-charcoal text-cream flex items-center justify-center font-display text-sm">02</span>
+              <h3 class="font-display text-xl text-charcoal">AI &amp; Data Foundations</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Data Structures</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Linear Algebra &amp; Discrete Math</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Data Cleaning &amp; Preprocessing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Exploratory Data Analysis</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">NumPy &amp; Pandas</span>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="p-6 rounded-2xl bg-blush/40 border border-taupe/70 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-charcoal text-cream flex items-center justify-center font-display text-sm">03</span>
+              <h3 class="font-display text-xl text-charcoal">Tools &amp; Workflow</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Jupyter Notebook</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">VS Code</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Structured Problem Solving</span>
+              <span class="px-3 py-1.5 rounded-lg bg-cream border border-taupe/60 text-xs font-medium text-charcoal">Technical Documentation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. CERTIFICATIONS, EDUCATION & ACTIVITIES (#certifications) ==================== -->
+      <section id="certifications" aria-labelledby="cert-heading" class="scroll-mt-24 space-y-8">
+        <div class="border-b border-taupe/50 pb-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-taupeDark">Academic &amp; Community Highlights</p>
+          <h2 id="cert-heading" class="font-display text-3xl sm:text-4xl text-charcoal mt-1">Leadership, Education &amp; Certifications</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Item 1: Huawei Student Club -->
+          <div class="editorial-frame bg-cream p-6 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-blush text-charcoal text-xs font-semibold">Tech Community</span>
+            <h3 class="font-display text-xl text-charcoal">Huawei Student Club</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-taupeDark">Shortlisted Candidate &amp; Active Member</p>
+            <p class="text-sm text-charcoalSoft leading-relaxed">
+              Selected for student technical leadership interviews; actively engaged in peer AI workshops, cloud/ICT learning tracks, and collaborative student tech initiatives.
+            </p>
+          </div>
+
+          <!-- Item 2: Arab Open University (AOU) -->
+          <div class="editorial-frame bg-cream p-6 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-blush text-charcoal text-xs font-semibold">B.Sc. Degree Track</span>
+            <h3 class="font-display text-xl text-charcoal">Arab Open University (AOU)</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-taupeDark">Artificial Intelligence Engineering · Strong Academic Standing</p>
+            <p class="text-sm text-charcoalSoft leading-relaxed">
+              Maintaining strong academic performance across core Computer Science, Algorithms, Data Structures, Discrete Mathematics, and Artificial Intelligence coursework.
+            </p>
+          </div>
+
+          <!-- Item 3: AI & Python Foundations -->
+          <div class="editorial-frame bg-cream p-6 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-blush text-charcoal text-xs font-semibold">Continuous Learning</span>
+            <h3 class="font-display text-xl text-charcoal">AI &amp; Python Foundations</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider text-taupeDark">Algorithmic Thinking &amp; Applied ML</p>
+            <p class="text-sm text-charcoalSoft leading-relaxed">
+              Focused hands-on practice in Python software design, complexity optimization, and foundational machine learning workflows for real-world datasets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. ABOUT & CONTACT FOOTER (#about, #contact) ==================== -->
+      <section id="about" aria-labelledby="about-heading" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- About Card (5 cols) -->
+        <div class="lg:col-span-5 editorial-frame bg-blush/45 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-taupeDark">About Me</p>
+            <h2 id="about-heading" class="font-display text-3xl text-charcoal">Analytical Rigor Meets Creative Detail</h2>
+            <p class="text-sm sm:text-base text-charcoalSoft leading-relaxed">
+              I'm an Artificial Intelligence undergraduate at Arab Open University passionate about turning complex logic into clean, dependable Python code.
+            </p>
+            <p class="text-sm sm:text-base text-charcoalSoft leading-relaxed">
+              Whether analyzing algorithm efficiency or designing visual and botanical craft workflows, I care deeply about structure, precision, and thoughtful presentation.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-taupe/50 flex items-center justify-between">
+            <span class="font-script text-3xl text-charcoal">Sara Reda</span>
+            <span class="text-xs text-taupeDark font-medium">Cairo, Egypt</span>
+          </div>
+        </div>
+
+        <!-- Contact Card (7 cols) -->
+        <div id="contact" class="lg:col-span-7 scroll-mt-24 editorial-frame bg-cream p-7 sm:p-8 space-y-6">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-taupeDark">Get In Touch</p>
+            <h2 class="font-display text-3xl text-charcoal">Let's Connect &amp; Collaborate</h2>
+            <p class="text-sm text-charcoalSoft">
+              Reach out for AI/ML internships, Python development collaborations, or student tech community projects.
+            </p>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoalSoft mb-1.5">Your Name</label>
+                <input id="sender-name" type="text" required placeholder="e.g. Nadia Hassan" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-taupe focus:border-charcoal focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoalSoft mb-1.5">Your Email</label>
+                <input id="sender-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-taupe focus:border-charcoal focus:outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoalSoft mb-1.5">Message</label>
+              <textarea id="sender-message" rows="3" required placeholder="Tell me about an internship, project, or opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-taupe focus:border-charcoal focus:outline-none text-sm"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-charcoal text-cream font-medium text-sm hover:bg-charcoalSoft transition-colors cursor-pointer">
+                Send Message
+              </button>
+              <button type="button" onclick="copyEmail()" class="px-4 py-2.5 rounded-xl bg-blush/60 text-charcoal text-xs font-semibold border border-dashed border-taupe hover:bg-blush transition-colors cursor-pointer">
+                Copy Email: sara.reda@example.com
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-charcoal text-cream/85 border-t border-taupe/40 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="font-script text-2xl text-blush">SR</span>
+          <span>© 2026 Sara Reda · Designed in Pastel Neural Studio</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#work" class="hover:text-blush transition-colors">Work</a>
+          <a href="#skills" class="hover:text-blush transition-colors">Skills</a>
+          <button onclick="openCVModal()" class="hover:text-blush transition-colors cursor-pointer">CV ↗</button>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-blush transition-colors">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-blush transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="px-5 py-3 rounded-xl bg-charcoal text-cream border border-blush shadow-lg text-sm font-medium flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-blush"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border-2 border-taupe rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-5 relative">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-blush text-charcoal flex items-center justify-center font-bold hover:bg-taupe hover:text-cream transition-colors cursor-pointer">
+        ✕
+      </button>
+      <span id="modal-category" class="text-xs font-semibold uppercase tracking-widest text-taupeDark">Category</span>
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl text-charcoal">Project Title</h3>
+      <p id="modal-desc" class="text-sm text-charcoalSoft leading-relaxed"></p>
+      <div class="bg-blush/40 border border-dashed border-taupe rounded-xl p-4 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal">Key Technical Highlights</p>
+        <ul id="modal-highlights" class="text-sm text-charcoal/90 space-y-1.5 list-disc list-inside"></ul>
+      </div>
+      <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      <div class="pt-2 flex justify-end gap-3">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-charcoal text-cream text-xs font-semibold hover:bg-charcoalSoft transition-colors">
+          View Repository on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTABLE / DOWNLOADABLE CV MODAL ==================== -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-charcoal/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white border-2 border-taupe rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Action Header (Hidden on Print) -->
+      <div class="no-print bg-charcoal text-cream px-6 py-4 flex items-center justify-between">
+        <span class="font-display text-lg">Curriculum Vitae — Sara Reda</span>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-blush text-charcoal text-xs font-semibold hover:bg-cream transition-colors cursor-pointer">
+            Print / Save as PDF
+          </button>
+          <button onclick="closeCVModal()" class="w-8 h-8 rounded-full bg-charcoalSoft text-cream flex items-center justify-center hover:bg-taupe transition-colors cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean ATS-Friendly One-Page CV Preview -->
+      <div id="cv-printable" class="p-6 sm:p-10 text-charcoal space-y-5 bg-white">
+        <div class="border-b-2 border-charcoal pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display text-3xl text-charcoal">Sara Reda</h2>
+            <p class="text-sm font-semibold text-taupeDark mt-0.5">Aspiring AI &amp; Machine Learning Engineer | Python Developer</p>
+          </div>
+          <div class="text-xs text-charcoalSoft sm:text-right space-y-0.5">
+            <p>Cairo, Egypt</p>
+            <p>sara.reda@example.com</p>
+            <p>github.com/sara-reda · linkedin.com/in/sara-reda</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-charcoal border-b border-taupe pb-1 mb-2">Education</h3>
+          <div class="flex justify-between text-sm font-semibold">
+            <span>Arab Open University (AOU) — B.Sc. in Artificial Intelligence</span>
+            <span>Cairo, Egypt</span>
+          </div>
+          <p class="text-xs text-charcoalSoft mt-0.5">Strong Academic Standing · Relevant Coursework: Algorithms &amp; Complexity, Data Structures, Discrete Mathematics, Object-Oriented Programming, Artificial Intelligence Foundations.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-charcoal border-b border-taupe pb-1 mb-2">Selected Technical Projects</h3>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <p class="font-bold text-sm">Algorithmic Complexity &amp; Graph Pathfinding Suite <span class="font-normal text-taupeDark">| Python, Graph Theory</span></p>
+              <p class="text-charcoalSoft">Implemented BFS, DFS, Dijkstra, and A* search from scratch; benchmarked empirical time/space growth against Big-O bounds.</p>
+            </div>
+            <div>
+              <p class="font-bold text-sm">Intelligent Student Study &amp; Schedule Optimizer <span class="font-normal text-taupeDark">| Python, Heuristic Search, Data Structures</span></p>
+              <p class="text-charcoalSoft">Built a constraint-driven study planner using priority queues and weighted heuristics to optimize exam preparation schedules.</p>
+            </div>
+            <div>
+              <p class="font-bold text-sm">Data Preprocessing &amp; Exploratory Analytics Pipeline <span class="font-normal text-taupeDark">| Python, Pandas, NumPy</span></p>
+              <p class="text-charcoalSoft">Created modular cleaning, imputation, scaling, and statistical visualization workflows for tabular machine learning datasets.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-charcoal border-b border-taupe pb-1 mb-2">Leadership &amp; Extracurricular Activities</h3>
+          <p class="text-xs"><strong class="font-semibold">Huawei Student Club — Shortlisted Candidate &amp; Active Member:</strong> Selected for technical leadership interviews and active participant in student AI and ICT learning initiatives.</p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-charcoal border-b border-taupe pb-1 mb-2">Technical Skills</h3>
+          <p class="text-xs leading-relaxed">
+            <strong>Languages &amp; Core CS:</strong> Python, OOP, Algorithm Design, Data Structures, Complexity Analysis (Big-O) ·
+            <strong>Data &amp; AI:</strong> NumPy, Pandas, Exploratory Data Analysis, Linear Algebra &amp; Discrete Math ·
+            <strong>Tools:</strong> Git, GitHub, Jupyter Notebook, VS Code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Reliable Clipboard Copy (Works cleanly in sandboxed iframes)
+    function copyEmail() {
+      const email = 'sara.reda@example.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied sara.reda@example.com to clipboard!');
+      } catch (err) {
+        showToast('Email: sara.reda@example.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Live Portrait Photo Upload Preview
+    function handlePortraitUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('uploaded-portrait-img');
+        const svg = document.getElementById('default-portrait-svg');
+        const label = document.getElementById('photo-upload-label');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        label.textContent = 'Change Photo';
+        showToast('Portrait preview updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Project Modal Data & Controls
+    const projectsData = [
+      {
+        category: '01 · Algorithms & Graphs',
+        title: 'Algorithmic Complexity & Graph Pathfinding Suite',
+        desc: 'A clean, modular Python repository comparing shortest-path and traversal algorithms across synthetic road networks and weighted graphs, complete with runtime profiling.',
+        highlights: [
+          'Built custom adjacency-list graph classes and binary min-heap priority queues.',
+          'Compared node expansion counts between uninformed (BFS/Dijkstra) and heuristic (A*) search.',
+          'Generated clean empirical complexity charts validating O((V + E) log V) scaling.'
+        ],
+        tags: ['Python', 'Graph Theory', 'A* & Dijkstra', 'Complexity Analysis']
+      },
+      {
+        category: '02 · AI Search & Planning',
+        title: 'Intelligent Student Study & Schedule Optimizer',
+        desc: 'An AI-inspired scheduling assistant that allocates daily study blocks across multiple university courses while respecting prerequisite dependencies and exam dates.',
+        highlights: [
+          'Represented course modules as a Directed Acyclic Graph (DAG) for topological ordering.',
+          'Scored study sessions dynamically using urgency and credit-weight heuristics.',
+          'Outputs clean weekly schedules ready for calendar export.'
+        ],
+        tags: ['Python', 'Heuristic Search', 'DAG & Heaps', 'Problem Solving']
+      },
+      {
+        category: '03 · Machine Learning Prep',
+        title: 'Data Preprocessing & Exploratory Analytics Pipeline',
+        desc: 'End-to-end exploratory data analysis and feature engineering pipeline designed to standardize noisy tabular data before supervised model training.',
+        highlights: [
+          'Modularized missing-value imputation, IQR outlier handling, and feature normalization.',
+          'Produced automated summary statistics and feature correlation diagnostics.',
+          'Structured cleanly for reproducibility in Jupyter Notebooks and Python scripts.'
+        ],
+        tags: ['Python', 'Pandas', 'NumPy', 'Exploratory Data Analysis']
+      },
+      {
+        category: '04 · Applied Automation',
+        title: 'Automated Botanical Craft Catalog & Pricing Tool',
+        desc: 'A custom Python workflow tool engineered to calculate material unit costs, wholesale/retail pricing tiers, and inventory alerts for small-batch floral design work.',
+        highlights: [
+          'Eliminated manual pricing discrepancies with automated bill-of-materials formulas.',
+          'Tracks raw material stock levels and flags low-inventory components early.',
+          'Generates formatted order summaries for client quotes.'
+        ],
+        tags: ['Python', 'Workflow Automation', 'Data Modeling', 'Clean Architecture']
+      }
+    ];
+
+    function openProjectModal(index) {
+      const p = projectsData[index];
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+
+      const list = document.getElementById('modal-highlights');
+      list.innerHTML = p.highlights.map(item => `<li>${item}</li>`).join('');
+
+      const tags = document.getElementById('modal-tags');
+      tags.innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blush text-charcoal">${t}</span>`).join('');
+
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // CV Modal Controls
+    function openCVModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+    }
+    function closeCVModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+    }
+
+    // Contact Form Submission Feedback
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value;
+      event.target.reset();
+      showToast(`Thank you, ${name}! Your message has been prepared.`);
+    }
+
+    // Close modals when clicking backdrop
+    window.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('project-modal')) closeProjectModal();
+      if (e.target === document.getElementById('cv-modal')) closeCVModal();
+    });
+  </script>
+</body>
+</html>
